@@ -1,0 +1,3 @@
+{"timestamp":"2026-06-29T06:58:48.416Z","level":"info","message":"Logger smoke test started","metadata":{"module":"logger-smoke","env":"local","provider":"mock"}}
+{"timestamp":"2026-06-29T06:58:48.420Z","level":"warn","message":"Sample warning event","metadata":{"module":"logger-smoke","retryable":true}}
+{"timestamp":"2026-06-29T06:58:48.421Z","level":"error","message":"Sample error event","metadata":{"module":"logger-smoke","code":"SMOKE_DEMO"}}
