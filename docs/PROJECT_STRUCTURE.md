@@ -7,7 +7,7 @@
 - `config/`: environment and framework configuration.
 - `docs/`: architecture and module documentation.
 - `fixtures/`: Playwright fixture composition.
-- `pages/`: Page Object contracts and implementations.
+- `pages/`: Page Object contracts and implementations, plus the shared `components/` layer they compose (see below).
 - `tests/`: smoke, regression, and api suites.
 - `utils/`: shared utility helpers.
 - `test-data/`: versioned test input datasets.
@@ -36,3 +36,9 @@
 - `core/executor`: step execution coordinator.
 - `core/locator`: locator strategy and fallback.
 - `core/reporter`: reporting pipelines and adapters.
+
+## Pages Substructure
+
+- `pages/base.page.js`: generic, page-agnostic primitives (locator resolution, resilient click/fill, `closeActiveDialog`). No module-specific knowledge.
+- `pages/components/`: reusable UI-shape building blocks shared across Page Objects (data tables, search bars, sidebar navigation, confirmation popovers, tabbed side panels, toasts, status toggles). Components extend `BasePage` for its primitives but hold no business-named selectors of their own.
+- `pages/*.page.js`: one Page Object per module/screen (`roles.page.js`, `users.page.js`, `audit.page.js`, ...). Each composes the Components it needs and exposes business methods; see `docs/PAGE_OBJECT_GUIDELINES.md` for the full responsibility split and the naming/reuse rules that keep this substructure from re-accumulating duplication as new modules are added.

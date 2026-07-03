@@ -1,0 +1,14 @@
+{
+  "validUser": {
+    "username": "{{ENV_USERNAME}}",
+    "password": "{{ENV_PASSWORD}}"
+  },
+  "invalidUser": {
+    "username": "invalid.user@example.com",
+    "password": "WrongPassword123!"
+  },
+  "emptyCredentials": {
+    "username": "",
+    "password": ""
+  }
+}

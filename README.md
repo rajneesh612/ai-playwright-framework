@@ -20,7 +20,7 @@ This repository evolves a default `npm init playwright@latest` scaffold into a p
 
 - `tests/*`: scenario intent (smoke/regression/api).
 - `fixtures/`: Playwright fixture wiring.
-- `pages/`: Page Objects only.
+- `pages/`: Page Objects, composed from a shared `pages/components/` layer (see `docs/PAGE_OBJECT_GUIDELINES.md`).
 - `core/*`: execution orchestration and platform services.
 - `ai/*`: planning, execution delegation, healing, prompts, and memory.
 - `reports/`, `screenshots/`, `traces/`: execution artifacts.
@@ -32,6 +32,7 @@ This repository evolves a default `npm init playwright@latest` scaffold into a p
 - `docs/AI_AGENTS.md`
 - `docs/WORKFLOW.md`
 - `docs/PROJECT_STRUCTURE.md`
+- `docs/PAGE_OBJECT_GUIDELINES.md`
 - `docs/config.md`
 - `docs/reporter.md`
 - `docs/planner.md`

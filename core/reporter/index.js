@@ -1,5 +1,6 @@
 const { createLogger } = require('./logger');
 const { buildFrameworkConfig } = require('../../config');
+const { subscribeReporterToEvents } = require('./event-subscriber');
 
 function buildReporterServices() {
   const frameworkConfig = buildFrameworkConfig();
@@ -20,4 +21,5 @@ function buildReporterServices() {
 
 module.exports = {
   buildReporterServices,
+  subscribeReporterToEvents,
 };

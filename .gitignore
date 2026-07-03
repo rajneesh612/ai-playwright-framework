@@ -6,6 +6,12 @@ node_modules/
 /blob-report/
 /playwright/.cache/
 /playwright/.auth/
+/reports/logs/
+
+# Generated run artifacts (execution history, planner output) - not portable source
+/ai/memory/*.json
+/ai/plans/*.json
+
 .env
 .env.*
 !.env.example

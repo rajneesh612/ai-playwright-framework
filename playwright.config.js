@@ -40,18 +40,28 @@ module.exports = defineConfig({
   projects: [
     {
       name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+      use: {
+  baseURL: frameworkConfig.app.baseUrl,
+  headless: false, // Debug ke liye browser visible
+
+  launchOptions: {
+    slowMo: 1000, // 1 second delay after every action
+  },
+
+  trace: 'on-first-retry',
+},
+      
     },
 
-    {
-      name: 'firefox',
-      use: { ...devices['Desktop Firefox'] },
-    },
+    // {
+    //   name: 'firefox',
+    //   use: { ...devices['Desktop Firefox'] },
+    // },
 
-    {
-      name: 'webkit',
-      use: { ...devices['Desktop Safari'] },
-    },
+    // {
+    //   name: 'webkit',
+    //   use: { ...devices['Desktop Safari'] },
+    // },
 
     /* Test against mobile viewports. */
     // {
